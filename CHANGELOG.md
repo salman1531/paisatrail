@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1 — 12 December 2026
+
+- Compact the Money Log scope description to keep records visible on shorter phones.
+- Keep transaction-type filters in a horizontally scrollable row at narrow widths.
+
 ## 2.4.0 — Expense entry, shared balances, and public guides
 
 - Open expense entry directly from the filtered Money Log.
