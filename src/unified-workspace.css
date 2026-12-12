@@ -127,10 +127,22 @@
   .unified-workspace .money-log-page .entries-panel {
     padding: 10px 12px;
   }
+  .unified-workspace .money-log-page .entries-panel .log-scope-summary {
+    margin: 2px 0 0;
+    font-size: .75rem;
+    line-height: 1.4;
+  }
+  .unified-workspace .money-log-page .entry-type-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
   .unified-workspace .entry-type-filters button {
+    flex: 0 0 auto;
     min-height: 44px;
     font-size: .8125rem;
     padding: 4px 6px;
+    white-space: nowrap;
   }
   .unified-workspace .money-log-page .log-filter-toolbar {
     padding: 0 0 6px;
