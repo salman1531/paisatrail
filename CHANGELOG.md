@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.2 — Public guides and workspace previews
+
+- Align the About and Blog pages with Personal Finance and Shared Expenses.
+- Add guides for splitting household bills, tracking recurring payments and reviewing a budget.
+- Revise the purchase savings guide and add workspace-specific social previews.
+
 ## 2.4.1 — 12 December 2026
 
 - Compact the Money Log scope description to keep records visible on shorter phones.

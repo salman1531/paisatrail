@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+    <rect width="1200" height="630" fill="#162b24"/>
+    <g font-family="Arial, sans-serif"><g transform="translate(64 54) scale(1.5)"><rect width="48" height="48" rx="13" fill="#cdf576"/><path d="M14 35V12h12c6.1 0 10 3.4 10 8s-3.9 8-10 8h-5" fill="none" stroke="#162b24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 37c6.5 0 9-2.2 12-5" fill="none" stroke="#162b24" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="30" r="2.5" fill="#162b24"/></g>
+  <text x="154" y="105" font-size="56" font-weight="700" letter-spacing="-2" fill="#f1f6f2">PaisaTrace</text>
+      <text x="64" y="237" font-size="54" font-weight="700" letter-spacing="-1" fill="#cdf576">Track expenses and plan your budget</text>
+      <rect x="64" y="300" width="1072" height="222" rx="22" fill="#f6f8f5"/>
+    <text x="88" y="354" fill="#19382b" font-size="32" font-weight="700">Personal Finance</text>
+    <path d="M88 377h1024" stroke="#c5d7c6" stroke-width="2"/>
+    <text x="88" y="419" fill="#526c5b" font-size="21">Income recorded</text>
+    <text x="612" y="419" fill="#526c5b" font-size="21">Spent this month</text>
+    <text x="88" y="469" fill="#19382b" font-size="29" font-weight="700">PKR 180,000</text>
+    <text x="612" y="469" fill="#19382b" font-size="29" font-weight="700">PKR 81,760</text>
+      <text x="64" y="578" font-size="22" fill="#d2e0d6">Fictional preview · paisatrace.hirubix.com</text>
+    </g>
+  </svg>

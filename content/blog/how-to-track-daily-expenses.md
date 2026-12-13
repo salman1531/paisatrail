@@ -63,3 +63,5 @@ You don’t need strict limits before you have any records. Your first month can
 Then set a spending plan around your own pattern. A limit grounded in your records gives you something concrete to adjust as circumstances change.
 
 Want to see the process before opening an account? [Explore the PaisaTrace demo](https://paisatrace.hirubix.com/demo/overview). Start with one expense and follow it into the overview. That small loop—record, review, decide—is the habit you’re building.
+
+Once you’ve logged a full period, use the [monthly budget review](https://paisatrace.hirubix.com/blog/monthly-budget-review) to compare your spending with the plan and decide what to change next.

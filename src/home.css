@@ -29,3 +29,7 @@
 .demo-chooser-dialog .demo-choices{margin:0}
 @media(max-width:600px){.hero-preview-data{padding:12px}.hero-capture figcaption{padding:12px 16px;gap:4px}}
 @media(max-width:360px){.hero-mobile-preview{grid-template-columns:1fr}}
+.landing-guides{padding:24px 0;border-top:1px solid var(--border)}
+.landing-guides h2{margin:0 0 8px;font-size:1.25rem}
+.landing-guides p{margin:0;line-height:1.7;color:var(--secondary)}
+.landing-guides a{color:var(--primary);text-underline-offset:.18em;font-weight:600}

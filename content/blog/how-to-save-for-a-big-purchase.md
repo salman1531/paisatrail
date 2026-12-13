@@ -1,93 +1,85 @@
-# How to Save for a Big Purchase Without Guessing Each Month
+You decide this will be the month you finally put something aside for a new laptop. Then the electricity bill arrives. A few days later, you need new tyres. By payday, the laptop is back on the “later” list.
 
-The laptop still works, as long as the charger stays at exactly the right angle. You know you’ll need to replace it. You’ve even checked the price a few times.
+A purchase can sit there for months, even when you’re trying to be careful with money.
 
-But “I should save for that” hasn’t yet become an amount you put aside.
+If you want to save for a big purchase, it helps to work out three things: what it will cost, what you already have reserved for it, and what you can put aside after your other commitments. The tricky part is keeping the plan useful when one of those numbers changes.
 
-A big purchase is easier to plan when you give it a name, a realistic cost and a place in your regular budget. You can then see whether the purchase fits your timeline—and what needs to change if it doesn’t.
+Let’s walk through that with an example.
 
-Here’s how to build that plan without making every month revolve around it.
+*The following scenario is fictional, with all amounts expressed in the same currency.*
 
-## 1. Price the whole purchase
+## Start with the price you’ll actually pay
 
-Start with what you actually expect to pay. For a laptop, that might include delivery, an essential adapter or software you need straight away. For a course, it might include materials as well as the enrolment fee.
+Imagine Sam needs a replacement laptop. The old one freezes during video calls, and a repair hasn’t solved the problem. Sam has found a suitable replacement, but buying it immediately would leave too little for the month’s bills.
 
-Separate essentials from extras. A protective case you need and a premium accessory you’d simply like don’t have to enter the plan together.
+The advertised price is 1,150. Delivery and an adapter bring the total to 1,200.
 
-Use a current quote or price when possible. If the cost is uncertain, label your target as an estimate and revisit it before buying. A neat savings total is only useful if it still covers the purchase.
+That extra 50 belongs in the target. Otherwise, Sam could reach the advertised price and still be short at checkout.
 
-## 2. Subtract what is already set aside
+Before setting your own target, check what the purchase includes. A course may need materials. A trip may involve transport to the airport. Some extras will be optional; others are part of getting what you need.
 
-Count money already reserved for this purchase. Keep money committed to rent, bills or another goal out of the calculation.
+Use the full cost you expect to pay, then check it again closer to the purchase date.
 
-Suppose the full purchase will cost 1,200 and you already have 300 set aside. You need another 900.
+## Give the savings you already have one clear job
 
-That remaining amount is the starting point for your contribution plan:
+Sam has 300 set aside specifically for the laptop. That leaves 900 to save.
 
-**Amount still needed = purchase target − money already reserved**
+There’s other money in Sam’s account, but some of it is waiting for rent and other bills. Counting all of it as laptop savings would make the goal look much closer than it really is.
 
-If you track several goals, check that you haven’t allocated the same savings to two of them. A single amount of 300 can’t fully fund both a laptop goal and a holiday goal at the same time.
+This is easy to miss when everything sits in the same account. A balance tells you how much is there; it doesn’t explain what you’ve promised that money to.
 
-## 3. Turn the remaining amount into a regular contribution
+For your goal, count only the amount you’ve actually reserved for it. Check that the same money hasn’t also been allocated to a holiday, an annual bill or another purchase.
 
-Choose a contribution schedule that fits when you receive money: weekly, monthly or around your pay cycle.
+## Find a contribution that survives an ordinary month
 
-Divide the amount still needed by the number of contributions you can make before the purchase. Count actual opportunities to put money aside; “six months away” doesn’t always mean six paydays remain.
+Sam would like to buy the laptop after six monthly paydays. Saving the remaining 900 would mean putting aside 150 each time.
 
-Here’s a fictional example. Every amount uses the same currency, and the calculation assumes no interest or returns.
-
-| Part of the plan | Amount |
+| Sam’s starting plan | Amount |
 | --- | ---: |
-| Total purchase target | 1,200 |
+| Full purchase cost | 1,200 |
 | Already reserved | 300 |
-| Still needed | 900 |
-| Contributions remaining | 6 |
-| Amount per contribution | 150 |
+| Still to save | 900 |
+| Monthly contributions remaining | 6 |
+| Planned contribution each month | 150 |
 
-The [Consumer Financial Protection Bureau’s savings-plan worksheet](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_savings_plan_tool_2018-11_ADA.pdf) uses this approach of dividing a savings amount across the weeks available. You can apply the arithmetic to the contribution schedule you use.
+The arithmetic works. Now Sam needs to check whether 150 fits alongside groceries, transport, bills and other commitments.
 
-## 4. Check whether that amount fits your budget
+Your own [expense records](https://paisatrace.hirubix.com/blog/how-to-track-daily-expenses) can help here. Look at what you’ve been spending, including the occasional costs that don’t appear every week.
 
-The calculation tells you what the timeline requires. Your budget tells you whether it’s workable.
+If only 100 fits, the remaining 900 would take nine contributions. Knowing that gives you a chance to choose: wait longer, find a less expensive option or change another optional part of your spending.
 
-Look at known bills, everyday spending and other commitments before adopting the contribution amount. If 150 would leave the period short, revise the plan now.
+The [Consumer Financial Protection Bureau’s savings worksheet](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_savings_plan_tool_2018-11_ADA.pdf) uses the same basic approach: divide the amount you need to save by the time available. The calculation is a starting point; you still need to check it against your own budget.
 
-For example, if 100 fits more comfortably, the remaining 900 would take nine contributions rather than six. You could move the purchase date, reduce the purchase cost or reconsider another optional commitment.
+## Expect a month that doesn’t follow the plan
 
-There’s no benefit in choosing an impressive target that you already know you can’t maintain. A smaller contribution with a realistic date gives you a plan you can use.
+Sam saves 150 in the first month. In the second month, a necessary car repair leaves room for only 80.
 
-If you’re still unsure what your ordinary spending looks like, start with [tracking daily expenses](https://paisatrace.hirubix.com/blog/how-to-track-daily-expenses). Those records can help you decide how much room the goal has.
+At that point, the laptop savings stand at 530: the original 300, plus 150, plus 80. There’s still 670 to save.
 
-## 5. Track the contribution when it happens
+With four planned contributions left, reaching the original date would now require 167.50 each month. Sam looks at the budget and decides that would be too tight. Keeping the contribution at 150 would mean four more payments of 150 and a final payment of 70, moving the purchase back by one payday.
 
-Planning to save 150 and actually setting aside 150 are different events. Keep both visible.
+That’s a decision the savings record makes possible. Without it, Sam might just know that the plan feels behind.
 
-In PaisaTrace, open **Money Plan → Goals → Add goal** to enter a name, target and currency. A contribution plan for the selected period is optional. Record money you put aside with **Record savings** when the movement happens.
+When you miss a contribution, write down what you actually saved and recalculate from there. You can then decide whether the original date still makes sense.
 
-If you’ve already recorded an eligible savings contribution, use the existing-entry options described in the [savings goals guide](https://paisatrace.hirubix.com/guide#goals). Linking an existing entry assigns that record to the goal without creating another transaction. Don’t link a contribution already included in the goal’s starting savings.
+## Keep the record simple enough to maintain
 
-PaisaTrace tracks these records; it does not move money or establish your actual bank balance. Its goal progress combines starting savings and linked contributions, less withdrawals, across periods.
+You need to be able to see the target, what you’ve already put aside and what remains.
 
-## 6. Adjust from your actual progress
+In PaisaTrace, you can create a named goal under **Money Plan → Goals** and set an optional contribution plan for the selected period. Record a contribution with **Record savings** when you put the money aside.
 
-At the end of a contribution period, compare the plan with what you put aside.
+If you’ve already entered an eligible savings contribution, follow the [guide to linking existing savings](https://paisatrace.hirubix.com/guide#goals) instead of entering it again. Money included in starting savings shouldn’t also be counted as a new contribution.
 
-If you saved less, use the current shortfall and remaining contribution dates to recalculate. If you saved more, check whether you want to bring the purchase forward or leave the original date in place.
+PaisaTrace records your progress; it doesn’t transfer the money or confirm your bank balance. Check your actual account information before making the purchase.
 
-For instance, after two contributions of 100 in the example above, total progress would be 500: the original 300 plus another 200. You would still need 700. With four contribution dates left, that would mean 175 each—or a revised deadline.
+## Before you choose a date, fill in these five lines
 
-Recheck the purchase price, too. The target may need changing even when your contributions are going to plan.
+- **What I want to buy:**
+- **Full estimated cost:**
+- **Amount already reserved for it:**
+- **Amount I can put aside each payday:**
+- **Number of paydays I’ll need:**
 
-## A small worksheet for your next purchase
+Count the paydays available before your intended purchase, rather than assuming “six months away” means six contributions remain.
 
-Fill in these five lines:
-
-- **What I’m saving for:**
-- **Estimated full cost:**
-- **Money already reserved:**
-- **Contribution dates before I buy:**
-- **Amount per contribution that fits my budget:**
-
-If the last line doesn’t cover the remaining cost by your chosen date, revise the cost, contribution or date until the numbers agree.
-
-You can [explore the PaisaTrace demo](https://paisatrace.hirubix.com/demo/overview) before setting up your own goal. Give the purchase a clear name, then decide what you can put toward it in the next period. That’s enough to turn “someday” into a plan you can check.
+You can [try the PaisaTrace demo](https://paisatrace.hirubix.com/demo/overview) to see how a named goal works. Start with one purchase you’ve been postponing and the amount you can put aside next payday. As Sam’s example shows, you can revise the date later without losing track of what you’ve already saved.
