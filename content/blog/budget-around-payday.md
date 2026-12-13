@@ -68,3 +68,5 @@ A few days before the period ends, look at what remains, what is still due and w
 The useful question is practical: **Will this plan make the next pay cycle easier to manage?**
 
 [Explore the PaisaTrace demo](https://paisatrace.hirubix.com/demo/overview) to see spending and planning figures together. Then choose dates that make sense for your own routine.
+
+If you’re working out which bills to include, [track recurring bills without double counting](https://paisatrace.hirubix.com/blog/how-to-track-recurring-bills) to keep expected payments separate from spending you’ve recorded.

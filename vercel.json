@@ -299,6 +299,18 @@
     {
       "source": "/blog/how-to-save-for-a-big-purchase",
       "destination": "/blog/how-to-save-for-a-big-purchase/index.html"
+    },
+    {
+      "source": "/blog/how-to-split-bills-with-housemates",
+      "destination": "/blog/how-to-split-bills-with-housemates/index.html"
+    },
+    {
+      "source": "/blog/how-to-track-recurring-bills",
+      "destination": "/blog/how-to-track-recurring-bills/index.html"
+    },
+    {
+      "source": "/blog/monthly-budget-review",
+      "destination": "/blog/monthly-budget-review/index.html"
     }
   ],
   "redirects": [

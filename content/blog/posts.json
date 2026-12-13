@@ -1,12 +1,40 @@
 [
   {
+    "slug": "how-to-split-bills-with-housemates",
+    "title": "How to Split Bills With Housemates Without Chasing Every Receipt",
+    "seoTitle": "How to Split Bills With Housemates Fairly | PaisaTrace",
+    "description": "Splitting bills with housemates? Work through who paid, what each person owes and how to record repayments without losing track of shared household costs.",
+    "excerpt": "One person pays for groceries, another covers the internet, and nobody is sure whether things have evened out. A clear shared record makes the next conversation easier.",
+    "published": null,
+    "modified": null,
+    "workspace": "shared"
+  },
+  {
+    "slug": "how-to-track-recurring-bills",
+    "title": "How to Track Recurring Bills When Dates and Amounts Keep Changing",
+    "seoTitle": "How to Track Recurring Bills Without Double Counting | PaisaTrace",
+    "description": "Keep recurring bills clear by separating what is due from what you have paid. Follow a realistic example covering changing amounts, late payments and duplicates.",
+    "excerpt": "The bill was due on the fifth, but the payment left on the eighth—and the amount changed. Here’s how to keep the record straight without entering it twice.",
+    "published": null,
+    "modified": null
+  },
+  {
+    "slug": "monthly-budget-review",
+    "title": "How to Review Your Monthly Budget Without Starting Over",
+    "seoTitle": "How to Do a Monthly Budget Review | PaisaTrace",
+    "description": "Review your monthly budget with a practical checklist: check missing entries, compare spending with your plan and make useful changes for the next month.",
+    "excerpt": "A month of expense records can tell you more than whether you went over budget. Use this review to spot what changed and prepare a better plan for next month.",
+    "published": null,
+    "modified": null
+  },
+  {
     "slug": "how-to-save-for-a-big-purchase",
-    "title": "How to Save for a Big Purchase Without Guessing Each Month",
+    "title": "How to Save for a Big Purchase When There’s Always Another Bill",
     "seoTitle": "How to Save for a Big Purchase | PaisaTrace",
-    "description": "Turn a big purchase into a practical savings goal. Work out your target, plan manageable contributions and track progress without counting the same money twice.",
-    "excerpt": "A new laptop, a course or a long-planned trip starts with the same question: how much can you put aside, and by when? Build a savings plan you can actually follow.",
+    "description": "Saving for a laptop, a trip or another big purchase? Follow a realistic example to set your target, plan contributions and adjust when life gets expensive.",
+    "excerpt": "You know what you want to buy. Finding room for it each month is the harder part. Here’s how a savings plan can handle the bills and surprises along the way.",
     "published": "2026-10-20T10:33:44+05:00",
-    "modified": "2026-10-20T10:33:44+05:00"
+    "modified": null
   },
   {
     "slug": "how-to-track-daily-expenses",
