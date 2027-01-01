@@ -144,13 +144,6 @@
     padding: 4px 6px;
     white-space: nowrap;
   }
-  .unified-workspace .money-log-page .log-filter-toolbar {
-    padding: 0 0 6px;
-  }
-  .unified-workspace .money-log-page .search-field input {
-    border: 0;
-    box-shadow: none;
-  }
   .unified-workspace .personal-record {
     padding-block: 5px;
   }

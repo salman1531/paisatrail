@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.3 — Search controls
+
+- Align Money Log search with the entry filters and use one outline for search in Money Log and Categories.
+- Add native search clearing in Categories.
+
 ## 2.4.2 — Public guides and workspace previews
 
 - Align the About and Blog pages with Personal Finance and Shared Expenses.
