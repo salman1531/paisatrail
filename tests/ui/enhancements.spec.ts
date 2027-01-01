@@ -5,6 +5,27 @@ import {logFilters,logActions} from './helpers';
 import {test,expect} from '@playwright/test';
 import {entryAction} from './helpers';
 
+test('search has a single outline and room for the icon on phone and desktop', async ({page}) => {
+  await page.goto('/demo/overview');
+  for (const [screen, name] of [['Money Log', 'Search entries'], ['Categories', 'Search categories']]) {
+    await go(page, screen);
+    const input = page.getByRole('searchbox', {name, exact: true});
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({width, height: 844});
+      await input.press('Home');
+      await expect(input).toBeFocused();
+      await expect(input).toHaveCSS('border-left-width', '1px');
+      await expect(input).toHaveCSS('outline-style', 'solid');
+      const field = input.locator('..');
+      await expect(field).toHaveCSS('border-left-width', '0px');
+      const icon = await field.locator('svg').boundingBox();
+      const box = await input.boundingBox();
+      const padding = await input.evaluate(el => parseFloat(getComputedStyle(el).paddingLeft));
+      expect(box!.x + padding - icon!.x - icon!.width).toBeGreaterThanOrEqual(8);
+    }
+  }
+});
+
 test('bulk expenses validate, remove, save once, recalculate and survive reload',async({page})=>{
  await page.goto('/demo/overview');
  await go(page,'Money Log');await logActions(page);await page.getByRole('button',{name:'Add multiple expenses',exact:true}).click();
