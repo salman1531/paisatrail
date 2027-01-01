@@ -10,6 +10,7 @@ import SharedWorkspace from './shared/SharedWorkspace';
 import JoinShared from './shared/JoinShared';
 import {preferences} from './shared/service';
 import type {ProductPreferences} from './shared/model';
+import './workspace-fonts.css';
 import './shared/shared.css';
 export function ProductChoice({user,pref,done,requested}:{user:User;pref:ProductPreferences|null;requested?:'personal'|'shared';done:()=>void}){
  const [name,setName]=useState(pref?.display_name==='Member'?'':pref?.display_name??''),[selected,setSelected]=useState<'personal'|'shared'>(requested??pref?.last_product??'shared'),[busy,setBusy]=useState(false),[error,setError]=useState('');
