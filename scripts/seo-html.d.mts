@@ -1,4 +1,5 @@
 export const homeDescription: string;
+export const socialCards: Record<'home'|'personal'|'shared',{path:string;alt:string;width:number;height:number}>;
 export function replaceRoot(html:string,body:string):string;
 export function homepageHtml(html:string,body:string):string;
 export function privateShellHtml(html:string):string;

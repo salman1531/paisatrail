@@ -6,7 +6,7 @@ test('homepage HTTP response contains the product and crawlable public links bef
  expect(html).toContain('Track your money.<br/><em>Split costs with friends.</em>');expect(html).toContain('One account with separate personal and shared workspaces.');expect(html).not.toContain('Loading PaisaTrace');
  for(const path of ['/about','/guide','/privacy','/terms','/signup','/demo/overview'])expect(html).toContain(`href="${path}"`);
  expect((html.match(/<h1\b/g)||[]).length).toBe(1);expect(html).toContain('Track expenses and budgets, or split costs with friends.');
- const about=await request.get('/about');expect(await about.text()).toContain('<title>About PaisaTrace — Simple Personal Finance Tracking</title>');
+ const about=await request.get('/about');expect(await about.text()).toContain('<title>About PaisaTrace — Personal Finance &amp; Shared Expenses</title>');
 });
 
 test('private route HTTP shells stay noindex and omit duplicate public landing content',async({request})=>{
@@ -15,8 +15,10 @@ test('private route HTTP shells stay noindex and omit duplicate public landing c
 
 test('blog HTTP responses contain all supplied articles and matching visible structured metadata',async({request})=>{
  const hub=await request.get('/blog');expect(hub.status()).toBe(200);const html=await hub.text();
- for(const post of posts){const slug=post.slug;expect(html).toContain(`href="/blog/${slug}"`);const response=await request.get('/blog/'+slug);expect(response.status()).toBe(200);const article=await response.text();expect(article).not.toContain('AI-assisted');expect(article).toContain(`datetime="${post.published}"`);expect(article).toContain('"@type":"BlogPosting"');expect(article).toContain('rel="author" href="/about#editorial">PaisaTrace');expect(article).toContain('id="try-it"');expect(article).toContain(`datetime="${post.modified}"`);expect(article).toContain('"@type":"BreadcrumbList"');expect(article).not.toContain('human editorial review required');}
- const sitemap=await request.get('/sitemap.xml');expect(await sitemap.text()).toContain('/blog/how-to-save-for-a-big-purchase</loc>');
+ for(const post of posts){const slug=post.slug;expect(html).toContain(`href="/blog/${slug}"`);const response=await request.get('/blog/'+slug);expect(response.status()).toBe(200);const article=await response.text();expect(article).not.toContain('AI-assisted');if(post.published)expect(article).toContain(`datetime="${post.published}"`);expect(article).toContain('"@type":"BlogPosting"');expect(article).toContain('rel="author" href="/about#editorial">PaisaTrace');expect(article).toContain('id="try-it"');if(post.modified)expect(article).toContain(`datetime="${post.modified}"`);expect(article).toContain('"@type":"BreadcrumbList"');expect(article).not.toContain('human editorial review required');}
+ expect((await request.get('/blog/not-a-paisatrace-article')).status()).toBe(404);
+ const sitemap=await (await request.get('/sitemap.xml')).text();
+ for(const post of posts){const link='/blog/'+post.slug+'</loc>';if(post.published&&post.modified)expect(sitemap).toContain(link);else expect(sitemap).not.toContain(link);}
 });
 
 test('public policy drafts and discovery files work before sign-in', async ({ page, request }) => {
@@ -36,7 +38,7 @@ test('public policy drafts and discovery files work before sign-in', async ({ pa
   expect(sitemap.ok()).toBe(true); expect(await sitemap.text()).toContain('<urlset');
   if (draft) expect(await sitemap.text()).not.toContain('/privacy</loc>');
   else expect(await sitemap.text()).toContain('/privacy</loc>');
-  await page.goto('/about'); await expect(page.getByRole('heading', {name: /Track your expenses/})).toBeVisible();
+  await page.goto('/about'); await expect(page.getByRole('heading', {name: 'Personal money and shared costs, kept separate'})).toBeVisible();
   await page.locator('footer').getByRole('link', {name:'User guide',exact:true}).click();
   await expect(page).toHaveTitle(/PaisaTrace user guide/);
   await expect(page.getByRole('navigation',{name:'Guide contents'})).toBeVisible();

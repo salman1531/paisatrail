@@ -2,8 +2,8 @@ import {readFile,stat} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
-import {homeDescription} from './seo-html.mjs';
-import {posts,blogPaths} from './blog.mjs';
+import {homeDescription,landingMetadata,socialCards} from './seo-html.mjs';
+import {posts,blogPaths,publishedBlogPaths} from './blog.mjs';
 import {resources} from './blog-resources.mjs';
 const dir=resolve(process.argv[2]||'dist');
 const read=path=>readFile(resolve(dir,path),'utf8');
@@ -38,17 +38,49 @@ for(const path of ['index.html','personal-finance/index.html','shared-expenses/i
  const page=await read(path);assert(page.includes('class="brand-lockup"'),path+' includes the shared identity');assert(page.includes(brand),path+' uses the PaisaTrace wordmark');assert(page.includes('class="brand-icon" src="/favicon.svg"'),path+' uses the canonical monogram');
 }
 for(const [path,workspace] of [['personal-finance','personal'],['shared-expenses','shared']]){const page=await read(path+'/index.html');assert.equal((page.match(/<h1\b/g)||[]).length,1);assert(page.includes('index, follow'));assert(page.includes(`href="${origin}/${path}"`));assert(page.includes('next=%2F'+(workspace==='personal'?'app%2Foverview':'shared%2Fdashboard')));}
-const favicon=await read('favicon.svg');const social=await read('social-card.svg');assert(social.includes(favicon.replace(/<svg[^>]*>|<\/svg>/g,'').trim()),'Social preview uses the same monogram');
+const favicon=await read('favicon.svg');
 const sitemap=await read('sitemap.xml');
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-assert.deepEqual(urls,['/','/personal-finance','/shared-expenses','/about','/guide','/privacy','/terms',...blogPaths].map(p=>origin+p));
+assert.deepEqual(urls,['/','/personal-finance','/shared-expenses','/about','/guide','/privacy','/terms',...publishedBlogPaths].map(p=>origin+p));
 assert((await read('robots.txt')).includes(`Sitemap: ${origin}/sitemap.xml`));
 for(const path of ['about','guide','privacy','terms']){
  const page=await read(path+'/index.html');assert(page.includes(`href="${origin}/${path}"`));assert.equal((page.match(/<h1\b/g)||[]).length,1);
 }
-assert((await read('about/index.html')).includes('<title>About PaisaTrace — Simple Personal Finance Tracking</title>'));
+assert((await read('about/index.html')).includes('<title>About PaisaTrace — Personal Finance &amp; Shared Expenses</title>'));
+assert((await read('blog/index.html')).includes('<h1>Guides for your money and shared costs</h1>'));
 assert(!(await read('guide/index.html')).includes('status,.'));
-assert((await stat(resolve(dir,'social-card.png'))).size>0);
+const readMeta=(html,key)=>html.match(new RegExp('<meta (?:name|property)="'+key+'" content="([^"]+)"'))?.[1];
+const assertSharing=(html,image,width,height,alt)=>{
+ assert.equal(readMeta(html,'og:image'),origin+image);
+ assert.equal(readMeta(html,'twitter:image'),origin+image);
+ assert.equal(readMeta(html,'og:image:width'),String(width));
+ assert.equal(readMeta(html,'og:image:height'),String(height));
+ assert.equal(readMeta(html,'og:image:alt'),alt);
+ const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+ const normalize=value=>value?.replace(/&amp;/g,'&');
+ assert.equal(normalize(readMeta(html,'og:title')),normalize(title));
+ assert.equal(normalize(readMeta(html,'twitter:title')),normalize(title));
+ assert.equal(readMeta(html,'og:description'),readMeta(html,'description'));
+ assert.equal(readMeta(html,'twitter:description'),readMeta(html,'description'));
+};
+for(const [workspace,card] of Object.entries(socialCards)){
+ const path=workspace==='home'?'index.html':landingMetadata[workspace].path.slice(1)+'/index.html';
+ assertSharing(await read(path),card.path,card.width,card.height,card.alt);
+ const png=await readFile(resolve(dir,card.path.slice(1)));
+ assert.equal(png.readUInt32BE(16),card.width);
+ assert.equal(png.readUInt32BE(20),card.height);
+ const svg=await read(card.path.slice(1).replace(/\.png$/,'.svg'));
+ assert(svg.includes(favicon.replace(/<svg[^>]*>|<\/svg>/g,'').trim()));
+}
+for(const path of ['about','blog'])assertSharing(await read(path+'/index.html'),socialCards.home.path,1200,630,socialCards.home.alt);
+const personalPage=await read('personal-finance/index.html');
+const sharedPage=await read('shared-expenses/index.html');
+assert(personalPage.includes('<h1>Track expenses and plan your budget</h1>'));
+assert(sharedPage.includes('<h1>Split shared expenses and track repayments</h1>'));
+assert(sharedPage.includes('Shared Expenses currently supports PKR.'));
+assert(sharedPage.includes('href="/blog/how-to-split-bills-with-housemates"'));
+for(const slug of ['how-to-track-recurring-bills','monthly-budget-review'])assert(personalPage.includes('href="/blog/'+slug+'"'));
+
 const guide=await read('guide/index.html');
 const llms=await read('llms.txt');
 assert.equal(await read('llm.txt'),llms,'Both LLM filenames serve the same reference');
@@ -77,19 +109,29 @@ for(const path of blogPaths)assert(hosting.rewrites.some(route=>route.source===p
 for(const post of posts){
  const html=await read('blog/'+post.slug+'/index.html');
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
- assert(html.includes('index, follow'));assert(!html.includes('AI-assisted'));
+ const preview=!post.published||!post.modified;
+ assert(html.includes(preview?'noindex, nofollow':'index, follow'));
+ assert(!html.includes('AI-assisted'));
+ assert(html.includes('href="'+origin+'/blog/'+post.slug+'"'));
+ assert.equal(urls.includes(origin+'/blog/'+post.slug),!preview);
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
- assert.equal(schema['@graph'][0].author.name,'PaisaTrace');assert.equal(schema['@graph'][0].author.url,origin+'/about#editorial');assert((await read('about/index.html')).includes('id="editorial"'));assert.equal(schema['@graph'][0].dateModified,post.modified);assert(html.includes(`datetime="${post.modified}"`));
+ assert.equal(schema['@graph'][0].author.name,'PaisaTrace');
+ assert.equal(schema['@graph'][0].author.url,origin+'/about#editorial');
+ assert((await read('about/index.html')).includes('id="editorial"'));
+ assert.equal(schema['@graph'][0].dateModified,post.modified??undefined);
+ if(post.modified)assert(html.includes(`datetime="${post.modified}"`));
  const visual=resources[post.slug];assert.equal(schema['@graph'][0].image,origin+'/blog-images/'+visual.image);assert(html.includes(`src="/blog-images/${visual.image}"`));const image=await readFile(resolve(dir,'blog-images/'+visual.image));assert.equal(image.readUInt32BE(16),1200);assert.equal(image.readUInt32BE(20),675);
  for(const link of html.matchAll(/href="#([^"]+)"/g))assert(html.includes(`id="${link[1]}"`));
- assert.equal(schema['@graph'][0].datePublished,post.published);assert.equal(schema['@graph'][0].headline,post.title);
+ assert.equal(schema['@graph'][0].datePublished,post.published??undefined);assert.equal(schema['@graph'][0].headline,post.title);
+ assert.equal(schema['@graph'][1].itemListElement.at(-1).item,origin+'/blog/'+post.slug);
+ assertSharing(html,'/blog-images/'+visual.image,1200,675,visual.alt.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
  for(const match of html.matchAll(/href="(\/[^"?#]*)(#[^"]+)?"/g)){
   await stat(resolve(dir,match[1]==='/'?'index.html':match[1].slice(1)+(/\.[a-z]+$/.test(match[1])?'':'/index.html')));
   if(match[1]==='/guide'&&match[2])assert(guide.includes(`id="${match[2].slice(1)}"`),'Article guide anchor exists');
  }
  for(const file of ['llms.txt','llm.txt'])assert((await read(file)).includes(origin+'/blog/'+post.slug));
  assert((await read('blog/index.html')).includes('href="/blog/'+post.slug+'"'));
- assert((await stat(resolve(dir,'blog-worksheets/'+visual.download))).size>0);
+ if(visual.download)assert((await stat(resolve(dir,'blog-worksheets/'+visual.download))).size>0);
 }
 // Crawl common public navigation and validate local destinations and section links.
 let internalLinksChecked=0;

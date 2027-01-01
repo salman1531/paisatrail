@@ -21,6 +21,8 @@ test('bulk expenses validate, remove, save once, recalculate and survive reload'
 });
 
 test('category search and compact dialogs preserve linked history',async({page})=>{
+ // The demo grocery purchase is on the 2nd and future entries are excluded.
+ await page.clock.setFixedTime(new Date('2026-10-17T12:00:00Z'));
  await page.goto('/demo/overview');await go(page,'Categories');await page.getByLabel('Search categories').fill('Groceries');await expect(page.locator('.compact-category-family')).toHaveCount(1);
  await page.getByRole('button',{name:'Edit Groceries in Food',exact:true}).click();await expect(page.getByLabel('Subcategory name')).toHaveValue('Groceries');await page.getByLabel('Subcategory name').fill('Weekly groceries');await page.getByRole('button',{name:'Save subcategory',exact:true}).click();await expect(page.getByText('Weekly groceries',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Archive Weekly groceries in Food',exact:true}).click();await expect(page.getByRole('dialog')).toContainText('past entries keep their detail');await page.getByRole('button',{name:'Archive subcategory',exact:true}).click();
